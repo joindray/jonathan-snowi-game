@@ -112,20 +112,59 @@ export default class MenuScene extends Phaser.Scene {
       delay: 300,
     });
 
-    // ── Main menu buttons ───────────────────────────────────────────────────
-    this._mainButtons = [];
+    // ── Main menu buttons (visual only) ────────────────────────────────────
+    this._btnDefs = [
+      { y: 268, label: '🎮  Mulai Petualangan!', color: 0x2266ee },
+      { y: 318, label: '🗺️  Pilih Level',        color: 0x226622 },
+      { y: 368, label: '❓  Cara Bermain',        color: 0x882266 },
+    ];
 
-    this._mainButtons.push(this._makeBtn(W / 2, 268, '🎮  Mulai Petualangan!', 0x2266ee, () => {
-      this.scene.start('GameScene', { level: 1, lives: 3 });
-    }));
+    this._btnDefs.forEach(b => {
+      const bg = this.add.graphics();
+      bg.fillStyle(b.color, 0.85);
+      bg.fillRoundedRect(W / 2 - 160, b.y - 22, 320, 44, 10);
+      bg.lineStyle(2, 0xffffff, 0.4);
+      bg.strokeRoundedRect(W / 2 - 160, b.y - 22, 320, 44, 10);
+      b.bg = bg;
+      this.add.text(W / 2, b.y, b.label, {
+        fontFamily: 'Arial Rounded MT Bold, Arial, sans-serif',
+        fontSize: '18px', color: '#ffffff',
+      }).setOrigin(0.5);
+    });
 
-    this._mainButtons.push(this._makeBtn(W / 2, 318, '🗺️  Pilih Level', 0x226622, () => {
-      this._showLevelSelect();
-    }));
+    // ── Scene-level tap handler — works reliably on iOS Safari ───────────
+    this._tapping = false;
+    this.input.on('pointerdown', (pointer) => {
+      if (this._tapping) return;
+      const { x, y } = pointer;
 
-    this._mainButtons.push(this._makeBtn(W / 2, 368, '❓  Cara Bermain', 0x882266, () => {
-      this._showHowToPlay();
-    }));
+      // Visual tap feedback
+      const dot = this.add.circle(x, y, 18, 0xffffff, 0.5).setDepth(300);
+      this.tweens.add({ targets: dot, alpha: 0, scaleX: 2, scaleY: 2, duration: 350,
+        onComplete: () => { if (dot.active) dot.destroy(); } });
+
+      // Skip if an overlay is open
+      if (this._levelSelectContainer?.visible || this._howToPlayContainer?.visible) return;
+
+      // Hit-test main buttons
+      const hw = 170, margin = 26;
+      if (Math.abs(x - W / 2) < hw) {
+        for (const b of this._btnDefs) {
+          if (y >= b.y - margin && y <= b.y + margin) {
+            this._tapping = true;
+            b.bg.setAlpha(0.4);
+            this.time.delayedCall(100, () => {
+              b.bg.setAlpha(0.85);
+              this._tapping = false;
+              if (b.y === 268) this.scene.start('GameScene', { level: 1, lives: 3 });
+              else if (b.y === 318) this._showLevelSelect();
+              else if (b.y === 368) this._showHowToPlay();
+            });
+            return;
+          }
+        }
+      }
+    });
 
     // ── Credits ──────────────────────────────────────────────────────────────
     this.add.text(W / 2, H - 18, 'Jonathan & Snowi Adventure  |  Gunakan keyboard atau layar sentuh', {
