@@ -595,9 +595,11 @@ export default class GameScene extends Phaser.Scene {
       pbg.fillRoundedRect(W / 2 - 130, y - 20, 260, 40, 8);
       const ptxt = this.add.text(W / 2, y, label, {
         fontFamily: 'Arial Rounded MT Bold, Arial', fontSize: '18px', color: '#ffffff',
-      }).setOrigin(0.5).setScrollFactor(0).setInteractive({ useHandCursor: true });
-      ptxt.on('pointerdown', fn);
-      this._pauseOverlay.add([pbg, ptxt]);
+      }).setOrigin(0.5).setScrollFactor(0);
+      // Zone for reliable touch hit area
+      const pzone = this.add.zone(W / 2, y, 270, 48).setScrollFactor(0).setInteractive({ useHandCursor: true });
+      pzone.on('pointerdown', () => { pbg.setAlpha(0.4); this.time.delayedCall(100, () => { pbg.setAlpha(0.9); fn(); }); });
+      this._pauseOverlay.add([pbg, ptxt, pzone]);
     };
 
     makePBtn(200, '▶  Lanjutkan', 0x226622, () => this._togglePause());
