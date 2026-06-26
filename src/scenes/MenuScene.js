@@ -154,15 +154,18 @@ export default class MenuScene extends Phaser.Scene {
       fontFamily: 'Arial Rounded MT Bold, Arial, sans-serif',
       fontSize: '18px',
       color: '#ffffff',
-    }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    }).setOrigin(0.5);
 
-    txt.on('pointerover', () => { bg.setAlpha(1); this.tweens.add({ targets: txt, scaleX: 1.04, scaleY: 1.04, duration: 80 }); });
-    txt.on('pointerout', () => { bg.setAlpha(0.85); this.tweens.add({ targets: txt, scaleX: 1, scaleY: 1, duration: 80 }); });
-    txt.on('pointerdown', () => {
-      this.tweens.add({ targets: [bg, txt], alpha: 0.5, duration: 60, yoyo: true, onComplete: callback });
+    // Zone covers the full button area — reliable on mobile touch
+    const zone = this.add.zone(x, y, 330, 52).setInteractive({ useHandCursor: true });
+    zone.on('pointerover', () => { bg.setAlpha(1); txt.setScale(1.04); });
+    zone.on('pointerout',  () => { bg.setAlpha(0.85); txt.setScale(1); });
+    zone.on('pointerdown', () => {
+      bg.setAlpha(0.4); txt.setScale(0.96);
+      this.time.delayedCall(120, () => { bg.setAlpha(0.85); txt.setScale(1); callback(); });
     });
 
-    return { bg, txt };
+    return { bg, txt, zone };
   }
 
   _buildLevelSelect(W, H) {
