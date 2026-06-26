@@ -132,11 +132,19 @@ export default class MenuScene extends Phaser.Scene {
       }).setOrigin(0.5);
     });
 
+    // ── Debug coordinate display ──────────────────────────────────────────
+    this._dbg = this.add.text(W / 2, H - 30, 'Ketuk tombol di atas', {
+      fontFamily: 'monospace', fontSize: '13px', color: '#ffff44',
+      stroke: '#000000', strokeThickness: 3,
+    }).setOrigin(0.5).setDepth(400);
+
     // ── Scene-level tap handler — works reliably on iOS Safari ───────────
     this._tapping = false;
     this.input.on('pointerdown', (pointer) => {
-      if (this._tapping) return;
       const { x, y } = pointer;
+      this._dbg.setText(`x=${Math.round(x)} y=${Math.round(y)}`);
+
+      if (this._tapping) return;
 
       // Visual tap feedback
       const dot = this.add.circle(x, y, 18, 0xffffff, 0.5).setDepth(300);
@@ -146,14 +154,15 @@ export default class MenuScene extends Phaser.Scene {
       // Skip if an overlay is open
       if (this._levelSelectContainer?.visible || this._howToPlayContainer?.visible) return;
 
-      // Hit-test main buttons
-      const hw = 170, margin = 26;
+      // Hit-test main buttons (generous margin for touch)
+      const hw = 250, margin = 40;
       if (Math.abs(x - W / 2) < hw) {
         for (const b of this._btnDefs) {
           if (y >= b.y - margin && y <= b.y + margin) {
             this._tapping = true;
             b.bg.setAlpha(0.4);
-            this.time.delayedCall(100, () => {
+            this._dbg.setText(`HIT! y=${Math.round(y)} → Btn ${b.y}`);
+            this.time.delayedCall(120, () => {
               b.bg.setAlpha(0.85);
               this._tapping = false;
               if (b.y === 268) this.scene.start('GameScene', { level: 1, lives: 3 });
@@ -164,6 +173,7 @@ export default class MenuScene extends Phaser.Scene {
           }
         }
       }
+      this._dbg.setText(`x=${Math.round(x)} y=${Math.round(y)} [miss]`);
     });
 
     // ── Credits ──────────────────────────────────────────────────────────────
