@@ -763,7 +763,7 @@ export default class GameScene extends Phaser.Scene {
     if (onGround) {
       this._coyoteTimer = 150;
     } else {
-      this._coyoteTimer = Math.max(0, this._coyoteTimer - delta);
+      this._coyoteTimer = Math.max(0, this._coyoteTimer - dt * 1000);
     }
 
     // Jump
