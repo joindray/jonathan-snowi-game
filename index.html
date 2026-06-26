@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Jonathan &amp; Snowi Adventure</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="portrait-msg" class="portrait-msg">
+    <div class="portrait-msg__box">
+      <div class="portrait-msg__icon">📱</div>
+      <h2>Putar Perangkatmu!</h2>
+      <p>Untuk petualangan terbaik Jonathan &amp; Snowi,<br>mainkan dalam mode <strong>landscape</strong> ya! 🌟</p>
+    </div>
+  </div>
+
+  <div id="game-container"></div>
+
+  <div id="touch-controls" class="touch-controls">
+    <div class="touch-left">
+      <button id="btn-left" class="touch-btn touch-dpad" aria-label="Kiri">◀</button>
+      <button id="btn-right" class="touch-btn touch-dpad" aria-label="Kanan">▶</button>
+    </div>
+    <div class="touch-right">
+      <button id="btn-jump" class="touch-btn touch-jump" aria-label="Lompat">▲</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

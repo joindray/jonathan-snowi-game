@@ -1,0 +1,133 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #0d0521;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-container canvas {
+  display: block;
+}
+
+/* ── Portrait warning ──────────────────────────────── */
+.portrait-msg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(160deg, #1a0a3e 0%, #0d2060 100%);
+  z-index: 9000;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+@media (orientation: portrait) {
+  .portrait-msg { display: flex; }
+}
+
+.portrait-msg__box { padding: 2rem; }
+
+.portrait-msg__icon {
+  font-size: 4rem;
+  margin-bottom: 1.2rem;
+  display: block;
+  animation: wiggle 1.5s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(20deg); }
+}
+
+.portrait-msg h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.portrait-msg p {
+  font-size: 1rem;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+/* ── Touch controls ────────────────────────────────── */
+.touch-controls {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 150px;
+  pointer-events: none;
+  z-index: 500;
+  padding: 16px 20px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.touch-controls.visible { display: flex; }
+
+.touch-left {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.touch-right {
+  display: flex;
+  align-items: flex-end;
+}
+
+.touch-btn {
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.18);
+  border: 2.5px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.08s, transform 0.08s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.touch-dpad { width: 68px; height: 68px; }
+
+.touch-jump {
+  width: 80px; height: 80px;
+  font-size: 1.8rem;
+  background: rgba(100, 210, 255, 0.28);
+  border-color: rgba(100, 210, 255, 0.6);
+  box-shadow: 0 0 20px rgba(100, 210, 255, 0.3);
+}
+
+.touch-btn.pressed {
+  background: rgba(255,255,255,0.42);
+  transform: scale(0.91);
+}
+
+.touch-jump.pressed {
+  background: rgba(100, 210, 255, 0.55);
+  box-shadow: 0 0 30px rgba(100, 210, 255, 0.6);
+}
