@@ -201,12 +201,14 @@ export default class CompleteScene extends Phaser.Scene {
 
     const txt = this.add.text(x, y, label, {
       fontFamily: 'Arial Rounded MT Bold, Arial', fontSize: '17px', color: '#ffffff',
-    }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    }).setOrigin(0.5);
 
-    txt.on('pointerover', () => { bg.setAlpha(1); this.tweens.add({ targets: txt, scaleX: 1.05, scaleY: 1.05, duration: 70 }); });
-    txt.on('pointerout',  () => { bg.setAlpha(0.88); this.tweens.add({ targets: txt, scaleX: 1, scaleY: 1, duration: 70 }); });
-    txt.on('pointerdown', () => {
-      this.tweens.add({ targets: [bg, txt], alpha: 0.4, duration: 60, yoyo: true, onComplete: callback });
+    const zone = this.add.zone(x, y, 310, 48).setInteractive({ useHandCursor: true });
+    zone.on('pointerover', () => { bg.setAlpha(1); txt.setScale(1.05); });
+    zone.on('pointerout',  () => { bg.setAlpha(0.88); txt.setScale(1); });
+    zone.on('pointerdown', () => {
+      bg.setAlpha(0.4); txt.setScale(0.95);
+      this.time.delayedCall(120, () => { bg.setAlpha(0.88); txt.setScale(1); callback(); });
     });
   }
 }
